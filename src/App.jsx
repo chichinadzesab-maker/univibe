@@ -1,8 +1,8 @@
 import { useState, useEffect, useCallback, Component } from "react";
 
 // ─── Supabase REST Client (no external library needed) ────────────────────────
-const SB_URL = "https://hdnbrarxisehdmqtswqq.supabase.co";
-const SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhkbmJyYXJ4aXNlaGRtcXRzd3FxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzI5OTc5NzQsImV4cCI6MjA4ODU3Mzk3NH0.p7wkBnmPibh8PFDgyfnh49KyYSzY6UVfUFHDwW0pb6c";
+const SB_URL = import.meta.env.VITE_SUPABASE_URL || "";
+const SB_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || "";
 
 // All Supabase calls go through this one fetch wrapper
 async function sb(path, options = {}) {
